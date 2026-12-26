@@ -1,0 +1,42 @@
+{
+ "all": {
+  "N": 74,
+  "I": 66,
+  "V": 62,
+  "partial": 8,
+  "missing": 0,
+  "failed": 0,
+  "blocked": 4,
+  "not_run": 4
+ },
+ "critical": {
+  "N": 10,
+  "I": 9,
+  "V": 9,
+  "partial": 1,
+  "missing": 0,
+  "failed": 0,
+  "blocked": 1,
+  "not_run": 0
+ },
+ "core": {
+  "N": 59,
+  "I": 54,
+  "V": 50,
+  "partial": 5,
+  "missing": 0,
+  "failed": 0,
+  "blocked": 3,
+  "not_run": 2
+ },
+ "enhancement": {
+  "N": 5,
+  "I": 3,
+  "V": 3,
+  "partial": 2,
+  "missing": 0,
+  "failed": 0,
+  "blocked": 0,
+  "not_run": 2
+ }
+}

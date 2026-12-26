@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKYWARD</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='6' y='6' width='28' height='28' rx='4' fill='none' stroke='%2381E6D9' stroke-width='3' transform='rotate(54 20 20)'/%3E%3C/svg%3E">
+<script>
+/* Applied before first paint so a reload never flashes another theme. */
+(function(){try{var s=JSON.parse(localStorage.getItem("skyward.theme")||"null");if(s&&typeof s.css==="string"&&/^[-#(),.%\w\s:;'"/]*$/.test(s.css)){var e=document.documentElement;e.style.cssText=s.css;e.dataset.scheme=s.scheme;e.style.colorScheme=s.scheme;if(s.prefs){e.dataset.motion=s.prefs.motion;e.dataset.contrast=s.prefs.contrast;e.dataset.preset=s.prefs.preset}}}catch(_){}})();
+</script>
+</head>
+<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

@@ -1,0 +1,4 @@
+$ /tmp/skyward-clean/bin/pip install -q -r backend/requirements-dev.txt
+cwd: /home/claude/SKYWARD
+started: 2026-12-22T11:10:04Z
+exit: 0

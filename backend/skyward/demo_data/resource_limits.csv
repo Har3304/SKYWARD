@@ -1,0 +1,2 @@
+service,config,replicas,capacity_per_replica,cpu_cores,mem_gb,account_id,endpoint_host,db_password
+checkout-api,prod-current,4,530,2,4,123456789012,checkout.internal.example,demo-not-a-real-secret

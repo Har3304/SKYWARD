@@ -1,0 +1,23 @@
+$ env SKYWARD_WRITE_EVIDENCE=1 /tmp/skyward-clean/bin/python -m pytest e2e -v -p no:cacheprovider
+cwd: /home/claude/SKYWARD
+started: 2026-12-22T11:10:28Z
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0 -- /tmp/skyward-clean/bin/python
+rootdir: /home/claude/SKYWARD
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+e2e/test_browser.py::test_sky01_ui_shows_computed_figures_and_exports PASSED [  9%]
+e2e/test_browser.py::test_brush_matches_api_and_survives_theme_switch PASSED [ 18%]
+e2e/test_browser.py::test_keyboard_brush_ask_preview_and_no_change_without_confirmation PASSED [ 27%]
+e2e/test_browser.py::test_step_through_shows_real_events_then_reset PASSED [ 36%]
+e2e/test_browser.py::test_edit_changes_outcome_review_goes_stale PASSED  [ 45%]
+e2e/test_browser.py::test_theme_persists_without_flash_reduced_motion_and_presenter PASSED [ 54%]
+e2e/test_browser.py::test_fresh_workspace_empty_states_and_denied_role PASSED [ 63%]
+e2e/test_browser.py::test_responsive_no_overflow_and_screenshots[390-844] PASSED [ 72%]
+e2e/test_browser.py::test_responsive_no_overflow_and_screenshots[768-1024] PASSED [ 81%]
+e2e/test_browser.py::test_responsive_no_overflow_and_screenshots[1440-900] PASSED [ 90%]
+e2e/test_browser.py::test_six_presets_light_and_dark_screenshots_with_review_open PASSED [100%]
+
+============================= 11 passed in 43.25s ==============================
+exit: 0

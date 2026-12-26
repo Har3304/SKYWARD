@@ -1,0 +1,120 @@
+{
+  "label": "SCRIPTED STAND-IN (replayed_model). Not a live model. Proves the loop, tool gating and verifier only.",
+  "question": "What would make the candidate pass the target?",
+  "runs": [
+    {
+      "case": "original: 15 failures",
+      "tools": [
+        {
+          "i": 0,
+          "tool": "telemetry_completeness",
+          "args": {},
+          "ok": true,
+          "error": null
+        },
+        {
+          "i": 1,
+          "tool": "budget_summary",
+          "args": {},
+          "ok": true,
+          "error": null
+        },
+        {
+          "i": 2,
+          "tool": "find_pass_threshold",
+          "args": {},
+          "ok": true,
+          "error": null
+        },
+        {
+          "i": 3,
+          "tool": "replay_candidate",
+          "args": {
+            "failures": 10
+          },
+          "ok": true,
+          "error": null
+        }
+      ],
+      "stop": "final",
+      "text": "It would pass with at most 10 failures; it has 15, so 5 fewer are needed.",
+      "challenges": [],
+      "suppressed": false,
+      "usage": {
+        "provider": "replay",
+        "model": "replay",
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "cost_note": "unknown"
+      }
+    },
+    {
+      "case": "changed input: 10 failures",
+      "tools": [
+        {
+          "i": 0,
+          "tool": "telemetry_completeness",
+          "args": {},
+          "ok": true,
+          "error": null
+        },
+        {
+          "i": 1,
+          "tool": "budget_summary",
+          "args": {},
+          "ok": true,
+          "error": null
+        },
+        {
+          "i": 2,
+          "tool": "cost_items",
+          "args": {},
+          "ok": true,
+          "error": null
+        }
+      ],
+      "stop": "final",
+      "text": "It already passes: 10 failures against 10 allowed.",
+      "challenges": [],
+      "suppressed": false,
+      "usage": {
+        "provider": "replay",
+        "model": "replay",
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "cost_note": "unknown"
+      }
+    },
+    {
+      "case": "incomplete telemetry",
+      "tools": [
+        {
+          "i": 0,
+          "tool": "telemetry_completeness",
+          "args": {},
+          "ok": true,
+          "error": null
+        }
+      ],
+      "stop": "final",
+      "text": "Telemetry is incomplete for this window, so SKYWARD does not offer a conclusion or advice. Import the missing buckets and replay again.",
+      "challenges": [
+        {
+          "type": "no_budget_evidence",
+          "detail": "answer given without requesting the budget result"
+        }
+      ],
+      "suppressed": true,
+      "usage": {
+        "provider": "replay",
+        "model": "replay",
+        "tokens_in": null,
+        "tokens_out": null,
+        "cost_usd": null,
+        "cost_note": "unknown"
+      }
+    }
+  ]
+}

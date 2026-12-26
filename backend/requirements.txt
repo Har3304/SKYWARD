@@ -1,0 +1,8 @@
+# Runtime (pinned to the versions the tests ran against)
+fastapi==0.168.4
+uvicorn==0.54.0
+SQLAlchemy==2.1.10
+alembic==1.20.1
+pydantic==2.13.5
+python-multipart==0.0.32
+httpx==0.29.0

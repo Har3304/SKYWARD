@@ -1,0 +1,572 @@
+{
+ "note": "Offline demo run + one offline Ask, presenter redaction on. Synthetic data. actor=fixed_workflow means no model was involved.",
+ "run_id": "Mc9qAjXYxTO3NpMb",
+ "roles": {
+  "monitor": {
+   "input": "scenario inputs",
+   "output": "completeness + drift findings",
+   "stop": "all markers in window checked"
+  },
+  "investigator": {
+   "input": "scenario inputs / question",
+   "output": "ranked hypotheses or evidence-linked answer",
+   "stop": "final answer, max steps, token/cost ceiling, or telemetry incomplete"
+  },
+  "cost_agent": {
+   "input": "baseline config + prices",
+   "output": "smaller configurations with cost",
+   "stop": "1..baseline replicas enumerated"
+  },
+  "replay_worker": {
+   "input": "options",
+   "output": "budget result per option + boundary/stress replays",
+   "stop": "all options replayed or cancel"
+  },
+  "reviewer": {
+   "input": "replay results",
+   "output": "sandbox diff + rollback plan (never applied)",
+   "stop": "proposal stored"
+  }
+ },
+ "role_tools": {
+  "monitor": [
+   "detect_drift",
+   "telemetry_completeness"
+  ],
+  "investigator": [
+   "bucket_breakdown",
+   "budget_summary",
+   "cost_items",
+   "find_pass_threshold",
+   "rank_hypotheses",
+   "replay_candidate",
+   "rollback_criteria",
+   "telemetry_completeness"
+  ],
+  "cost_agent": [
+   "cost_items",
+   "propose_configs"
+  ],
+  "replay_worker": [
+   "budget_summary",
+   "find_pass_threshold",
+   "replay_candidate"
+  ],
+  "reviewer": [
+   "budget_summary",
+   "rollback_criteria"
+  ]
+ },
+ "entries": [
+  {
+   "seq": 1,
+   "ask_id": null,
+   "role": "monitor",
+   "actor": "fixed_workflow",
+   "decision": "check that every expected bucket is present",
+   "tool": "telemetry_completeness",
+   "params": {},
+   "result": {
+    "expected_buckets": 10,
+    "missing_buckets": [],
+    "complete": true
+   },
+   "evidence_refs": [],
+   "duration_ms": 1.086,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 2,
+   "ask_id": null,
+   "role": "monitor",
+   "actor": "fixed_workflow",
+   "decision": "compare telemetry around deployment markers",
+   "tool": "detect_drift",
+   "params": {},
+   "result": {
+    "status": "completed",
+    "findings": [
+     {
+      "marker": "v2.4.1",
+      "ts": "2026-12-01T14:00:00Z",
+      "failure_rate_pct_before": 0.06153846153846154,
+      "failure_rate_pct_after": 0.02857142857142857,
+      "cpu_p95_before": 66.85000000000001,
+      "cpu_p95_after": 45.425000000000004,
+      "drift": true,
+      "evidence_refs": [
+       "xJqpadOKbNznGfmw",
+       "A7pmMw3rjzSgfBFQ"
+      ]
+     }
+    ],
+    "drift_detected": true
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.621,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 3,
+   "ask_id": null,
+   "role": "investigator",
+   "actor": "fixed_workflow",
+   "decision": "rank causes of recorded failures",
+   "tool": "rank_hypotheses",
+   "params": {},
+   "result": {
+    "status": "completed",
+    "hypotheses": [
+     {
+      "id": "H-capacity",
+      "title": "Demand reached baseline capacity",
+      "score": 0.6,
+      "evidence": "3 of 5 failures fall in buckets at >= 90% of capacity",
+      "counterevidence": "2 failures occurred below 90% of capacity",
+      "evidence_refs": [
+       "fWKGz1bECvCoyjiL",
+       "xJqpadOKbNznGfmw"
+      ]
+     },
+     {
+      "id": "H-dependency",
+      "title": "Downstream dependency failing",
+      "score": 0.2,
+      "evidence": "1 of 5 failures coincide with failures in payments-db",
+      "counterevidence": "4 failures occurred while downstream was healthy",
+      "evidence_refs": [
+       "IzfIn04VX2QyhSM3"
+      ]
+     },
+     {
+      "id": "H-deploy",
+      "title": "Regression introduced by a deployment",
+      "score": 0.0,
+      "evidence": "failure rate 0.062% before vs 0.029% after v2.4.1",
+      "counterevidence": "failures also present before the marker",
+      "evidence_refs": [
+       "A7pmMw3rjzSgfBFQ"
+      ]
+     }
+    ],
+    "top": "H-capacity"
+   },
+   "evidence_refs": [],
+   "duration_ms": 1.17,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 4,
+   "ask_id": null,
+   "role": "cost_agent",
+   "actor": "fixed_workflow",
+   "decision": "enumerate smaller configurations with modeled cost",
+   "tool": "propose_configs",
+   "params": {},
+   "result": {
+    "options": [
+     {
+      "label": "1 replicas",
+      "replicas": 1,
+      "failures": 4705,
+      "cost": "40",
+      "decision": "reject"
+     },
+     {
+      "label": "2 replicas",
+      "replicas": 2,
+      "failures": 1025,
+      "cost": "60",
+      "decision": "reject"
+     },
+     {
+      "label": "3 replicas",
+      "replicas": 3,
+      "failures": 15,
+      "cost": "80",
+      "decision": "reject"
+     },
+     {
+      "label": "4 replicas",
+      "replicas": 4,
+      "failures": 5,
+      "cost": "100",
+      "decision": "reject"
+     }
+    ],
+    "min_passing": 4,
+    "baseline_replicas": 4
+   },
+   "evidence_refs": [],
+   "duration_ms": 4.273,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 5,
+   "ask_id": null,
+   "role": "replay_worker",
+   "actor": "fixed_workflow",
+   "decision": "replay recorded demand against the candidate",
+   "tool": "budget_summary",
+   "params": {},
+   "result": {
+    "budget": {
+     "requests": 10000,
+     "target_pct": "99.9",
+     "allowed": 10,
+     "baseline": {
+      "cost": "100",
+      "failures": 5,
+      "success_pct": "99.95",
+      "budget_left": 5,
+      "meets_target": true
+     },
+     "candidate": {
+      "cost": "80",
+      "failures": 15,
+      "success_pct": "99.85",
+      "budget_left": -5,
+      "meets_target": false
+     },
+     "savings_abs": "20",
+     "savings_pct": "20",
+     "over_by": 5,
+     "decision": "reject",
+     "reasons": [
+      "candidate_exceeds_failure_allowance"
+     ],
+     "telemetry_complete": true,
+     "burst_risk": true
+    },
+    "modeled": true,
+    "notes": [
+     "Candidate failures are MODELED: recorded demand replayed against candidate capacity (requests above capacity are assumed to fail; recorded failures carry over).",
+     "Cost is MODELED from the dated price table; it is not a bill.",
+     "Burst check: the recorded peak-minute rate exceeds candidate capacity in 2 bucket(s)."
+    ]
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.867,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 6,
+   "ask_id": null,
+   "role": "replay_worker",
+   "actor": "fixed_workflow",
+   "decision": "locate the pass/fail boundary",
+   "tool": "find_pass_threshold",
+   "params": {},
+   "result": {
+    "threshold": {
+     "max_passing_failures": 10,
+     "first_failing_failures": 11,
+     "current_failures": 15,
+     "failures_to_remove": 5,
+     "already_passes": false
+    },
+    "replicas": {
+     "baseline_replicas": 4,
+     "min_passing_replicas": 4,
+     "tried": [
+      {
+       "replicas": 1,
+       "failures": 4705,
+       "cost": "40",
+       "decision": "reject"
+      },
+      {
+       "replicas": 2,
+       "failures": 1025,
+       "cost": "60",
+       "decision": "reject"
+      },
+      {
+       "replicas": 3,
+       "failures": 15,
+       "cost": "80",
+       "decision": "reject"
+      },
+      {
+       "replicas": 4,
+       "failures": 5,
+       "cost": "100",
+       "decision": "reject"
+      }
+     ]
+    }
+   },
+   "evidence_refs": [],
+   "duration_ms": 3.682,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 7,
+   "ask_id": null,
+   "role": "replay_worker",
+   "actor": "fixed_workflow",
+   "decision": "replay at 3 replicas",
+   "tool": "replay_candidate",
+   "params": {
+    "replicas": 3
+   },
+   "result": {
+    "what_if": {
+     "replicas": 3
+    },
+    "budget": {
+     "requests": 10000,
+     "target_pct": "99.9",
+     "allowed": 10,
+     "baseline": {
+      "cost": "100",
+      "failures": 5,
+      "success_pct": "99.95",
+      "budget_left": 5,
+      "meets_target": true
+     },
+     "candidate": {
+      "cost": "80",
+      "failures": 15,
+      "success_pct": "99.85",
+      "budget_left": -5,
+      "meets_target": false
+     },
+     "savings_abs": "20",
+     "savings_pct": "20",
+     "over_by": 5,
+     "decision": "reject",
+     "reasons": [
+      "candidate_exceeds_failure_allowance"
+     ],
+     "telemetry_complete": true,
+     "burst_risk": true
+    },
+    "modeled": true
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.835,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 8,
+   "ask_id": null,
+   "role": "replay_worker",
+   "actor": "fixed_workflow",
+   "decision": "replay at 4 replicas",
+   "tool": "replay_candidate",
+   "params": {
+    "replicas": 4
+   },
+   "result": {
+    "what_if": {
+     "replicas": 4
+    },
+    "budget": {
+     "requests": 10000,
+     "target_pct": "99.9",
+     "allowed": 10,
+     "baseline": {
+      "cost": "100",
+      "failures": 5,
+      "success_pct": "99.95",
+      "budget_left": 5,
+      "meets_target": true
+     },
+     "candidate": {
+      "cost": "100",
+      "failures": 5,
+      "success_pct": "99.95",
+      "budget_left": 5,
+      "meets_target": true
+     },
+     "savings_abs": "0",
+     "savings_pct": "0",
+     "over_by": 0,
+     "decision": "reject",
+     "reasons": [
+      "no_cost_saving"
+     ],
+     "telemetry_complete": true,
+     "burst_risk": false
+    },
+    "modeled": true
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.762,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 9,
+   "ask_id": null,
+   "role": "reviewer",
+   "actor": "fixed_workflow",
+   "decision": "attach rollback criteria",
+   "tool": "rollback_criteria",
+   "params": {},
+   "result": {
+    "rollback": [
+     {
+      "id": "RB-1",
+      "trigger": "failed_requests_gt",
+      "threshold": 10,
+      "unit": "failed requests",
+      "text": "Roll back if failed requests exceed 10 within any 10,000 consecutive requests (the full error budget at 99.9%)."
+     },
+     {
+      "id": "RB-2",
+      "trigger": "burn_rate_gt",
+      "threshold": 2,
+      "unit": "x budget rate",
+      "text": "Roll back if the failure rate over one bucket is more than 2x the budgeted rate (0.1% of requests)."
+     },
+     {
+      "id": "RB-3",
+      "trigger": "utilization_gt",
+      "threshold": 100,
+      "unit": "% of capacity",
+      "text": "Roll back if demand exceeds candidate capacity in any bucket (modeled peak 100.6% of capacity)."
+     },
+     {
+      "id": "RB-4",
+      "trigger": "restore",
+      "threshold": null,
+      "unit": null,
+      "text": "Rollback action: restore the baseline configuration shown in the diff. SKYWARD never applies or reverts changes itself."
+     }
+    ]
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.014,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:16Z"
+  },
+  {
+   "seq": 1,
+   "ask_id": "l4AM6zY62WfVoiCY",
+   "role": "investigator",
+   "actor": "fixed_workflow",
+   "decision": "first check: is the telemetry complete?",
+   "tool": "telemetry_completeness",
+   "params": {},
+   "result": {
+    "expected_buckets": 10,
+    "missing_buckets": [],
+    "complete": true
+   },
+   "evidence_refs": [],
+   "duration_ms": 1.137,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:17Z"
+  },
+  {
+   "seq": 2,
+   "ask_id": "l4AM6zY62WfVoiCY",
+   "role": "investigator",
+   "actor": "fixed_workflow",
+   "decision": "load the budget result",
+   "tool": "budget_summary",
+   "params": {},
+   "result": {
+    "budget": {
+     "requests": 10000,
+     "target_pct": "99.9",
+     "allowed": 10,
+     "baseline": {
+      "cost": "100",
+      "failures": 5,
+      "success_pct": "99.95",
+      "budget_left": 5,
+      "meets_target": true
+     },
+     "candidate": {
+      "cost": "80",
+      "failures": 15,
+      "success_pct": "99.85",
+      "budget_left": -5,
+      "meets_target": false
+     },
+     "savings_abs": "20",
+     "savings_pct": "20",
+     "over_by": 5,
+     "decision": "reject",
+     "reasons": [
+      "candidate_exceeds_failure_allowance"
+     ],
+     "telemetry_complete": true,
+     "burst_risk": true
+    },
+    "modeled": true,
+    "notes": [
+     "Candidate failures are MODELED: recorded demand replayed against candidate capacity (requests above capacity are assumed to fail; recorded failures carry over).",
+     "Cost is MODELED from the dated price table; it is not a bill.",
+     "Burst check: the recorded peak-minute rate exceeds candidate capacity in 2 bucket(s)."
+    ]
+   },
+   "evidence_refs": [],
+   "duration_ms": 0.002,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:17Z"
+  },
+  {
+   "seq": 3,
+   "ask_id": "l4AM6zY62WfVoiCY",
+   "role": "investigator",
+   "actor": "fixed_workflow",
+   "decision": "question is about passing: locate the boundary",
+   "tool": "find_pass_threshold",
+   "params": {},
+   "result": {
+    "threshold": {
+     "max_passing_failures": 10,
+     "first_failing_failures": 11,
+     "current_failures": 15,
+     "failures_to_remove": 5,
+     "already_passes": false
+    },
+    "replicas": {
+     "baseline_replicas": 4,
+     "min_passing_replicas": 4,
+     "tried": [
+      {
+       "replicas": 1,
+       "failures": 4705,
+       "cost": "40",
+       "decision": "reject"
+      },
+      {
+       "replicas": 2,
+       "failures": 1025,
+       "cost": "60",
+       "decision": "reject"
+      },
+      {
+       "replicas": 3,
+       "failures": 15,
+       "cost": "80",
+       "decision": "reject"
+      },
+      {
+       "replicas": 4,
+       "failures": 5,
+       "cost": "100",
+       "decision": "reject"
+      }
+     ]
+    }
+   },
+   "evidence_refs": [],
+   "duration_ms": 3.491,
+   "cost_usd": "0",
+   "ts": "2026-12-22T11:11:17Z"
+  }
+ ]
+}

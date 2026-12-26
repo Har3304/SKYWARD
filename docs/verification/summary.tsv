@@ -1,0 +1,13 @@
+command	exit	log
+/tmp/skyward-clean/bin/pip install -q -r backend/requirements-dev.txt	0	docs/verification/clean_install.log
+/tmp/skyward-clean/bin/python -m ruff check .	0	docs/verification/ruff.log
+/tmp/skyward-clean/bin/python -m mypy skyward --ignore-missing-imports	1	docs/verification/mypy.log
+/tmp/skyward-clean/bin/python -m pytest -v -p no:cacheprovider	0	docs/verification/pytest.log
+/tmp/skyward-clean/bin/python -m pytest -q -p no:cacheprovider tests/test_api_flow.py -k isolation or recovery or stale or role_matrix or idempotency or failed_step	0	docs/verification/pytest_repeat_critical.log
+npm ci --no-audit --no-fund	0	docs/verification/npm_ci.log
+npm run typecheck	0	docs/verification/typecheck.log
+npm test	0	docs/verification/vitest.log
+npm run build	0	docs/verification/build.log
+env SKYWARD_WRITE_EVIDENCE=1 /tmp/skyward-clean/bin/python -m pytest e2e -v -p no:cacheprovider	0	docs/verification/e2e.log
+env SKYWARD_WRITE_EVIDENCE=1 /tmp/skyward-clean/bin/python -m pytest backend/tests/test_assisted.py -q -p no:cacheprovider -c backend/pytest.ini --rootdir backend	0	docs/verification/assisted_evidence.log
+/tmp/skyward-clean/bin/python scripts/benchmark.py	0	docs/verification/benchmark.log

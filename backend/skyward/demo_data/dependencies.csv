@@ -1,0 +1,3 @@
+source,target
+edge-gateway,checkout-api
+checkout-api,payments-db

@@ -1,0 +1,9 @@
+# docker compose up --build   ->  http://localhost:8000   (NOT executed in the build environment: no Docker there)
+services:
+  skyward:
+    build: .
+    ports: ["8000:8000"]
+    env_file: [{ path: .env, required: false }]
+    volumes: ["skyward-data:/data"]
+volumes:
+  skyward-data:

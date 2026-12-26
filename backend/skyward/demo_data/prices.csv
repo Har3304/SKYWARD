@@ -1,0 +1,4 @@
+sku,unit,price,currency,valid_from,valid_to
+replica_hour,hour,2.00,USD,2026-11-01T00:00:00Z,2027-01-01T00:00:00Z
+lb_hour,hour,1.60,EUR,2026-11-01T00:00:00Z,2027-01-01T00:00:00Z
+replica_hour,hour,1.50,USD,2026-01-01T00:00:00Z,2026-11-01T00:00:00Z

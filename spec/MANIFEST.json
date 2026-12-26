@@ -1,0 +1,36 @@
+{
+  "project": "SKYWARD",
+  "title": "Cloud infrastructure intelligence",
+  "original_master_sha256": "5eb065b28816a1dce1532967d9e5be4984a942eee355b68c04d1824d3b750cd1",
+  "missing_image_files": [],
+  "files": {
+    "SKYWARD_MASTER_PROMPT.md": {
+      "sha256": "198ac06c3d51e11967a26274d12642af4d6f89907d2d729b4b03acc7f8ea13b8",
+      "bytes": 23995
+    },
+    "CLAUDE_INSTRUCTIONS.md": {
+      "sha256": "a1671bf3cabb98af4edcdc85057ff40249563defdc049cd88e6dc983f55422e9",
+      "bytes": 3810
+    },
+    "ACCEPTANCE_CASE.json": {
+      "sha256": "ecd772a7c58721e81d4b4232eaf665370b97113909a7b68f6e85960e1150db4c",
+      "bytes": 357
+    },
+    "DESIGN_PREVIEW.html": {
+      "sha256": "46e03be9bd20850b1d70d07075398779013c3e239d4a950a8bca9d8de233e23c",
+      "bytes": 11506
+    },
+    "Reference_Images/01_Service_reliability.png": {
+      "sha256": "ca553da9895adc8e54b76be967b1b1502ae1940b220508d366a57fe8c22b24b8",
+      "bytes": 159001
+    },
+    "Reference_Images/02_Configuration_diff.png": {
+      "sha256": "05450db9a18b3ae18cf066d777c1f40df98bdd260fbdab41c2478390eebe5d7e",
+      "bytes": 139032
+    },
+    "Reference_Images/03_Change_review.png": {
+      "sha256": "aebfa6e4f08b3703328c4e589d3e39faf5821ffc612a51545a46716ed4068254",
+      "bytes": 142231
+    }
+  }
+}

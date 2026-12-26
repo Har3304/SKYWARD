@@ -1,0 +1,5 @@
+$ /tmp/skyward-clean/bin/python -m ruff check .
+cwd: /home/claude/SKYWARD/backend
+started: 2026-12-22T11:10:09Z
+All checks passed!
+exit: 0

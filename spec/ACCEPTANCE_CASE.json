@@ -1,0 +1,25 @@
+{
+  "inputs": {
+    "requests": 10000,
+    "target_pct": 99.9,
+    "baseline": [
+      100,
+      5
+    ],
+    "candidate": [
+      80,
+      15
+    ],
+    "fields": [
+      "cost_usd",
+      "failures"
+    ]
+  },
+  "expected": {
+    "allowed": 10,
+    "savings_pct": 20,
+    "baseline_pct": 99.95,
+    "candidate_pct": 99.85,
+    "decision": "reject"
+  }
+}

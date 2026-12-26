@@ -1,0 +1,129 @@
+$ /tmp/skyward-clean/bin/python -m pytest -v -p no:cacheprovider
+cwd: /home/claude/SKYWARD/backend
+started: 2026-12-22T11:03:13Z
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.7.0 -- /tmp/skyward-clean/bin/python
+rootdir: /home/claude/SKYWARD/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 67 items
+
+tests/test_acceptance_independent.py::test_skyward_01_expected_outputs PASSED [  1%]
+tests/test_acceptance_independent.py::test_skyward_02_boundary_pass_at_10_fail_at_11 PASSED [  2%]
+tests/test_acceptance_independent.py::test_skyward_02_incomplete_telemetry_suppresses_conclusion PASSED [  4%]
+tests/test_acceptance_independent.py::test_boundary_zero_failures_and_all_failures PASSED [  5%]
+tests/test_acceptance_independent.py::test_boundary_floor_never_rounds_allowance_up PASSED [  7%]
+tests/test_acceptance_independent.py::test_no_saving_is_rejected_even_when_reliable PASSED [  8%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad0] PASSED [ 10%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad1] PASSED [ 11%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad2] PASSED [ 13%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad3] PASSED [ 14%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad4] PASSED [ 16%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad5] PASSED [ 17%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad6] PASSED [ 19%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad7] PASSED [ 20%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad8] PASSED [ 22%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad9] PASSED [ 23%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad10] PASSED [ 25%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad11] PASSED [ 26%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad12] PASSED [ 28%]
+tests/test_acceptance_independent.py::test_adversarial_inputs_are_refused_not_guessed[bad13] PASSED [ 29%]
+tests/test_acceptance_independent.py::test_float_inputs_do_not_drift PASSED [ 31%]
+tests/test_api_flow.py::test_sky01_direct_inputs_through_api_and_export PASSED [ 32%]
+tests/test_api_flow.py::test_sky01_demo_uses_same_engine_from_imported_telemetry PASSED [ 34%]
+tests/test_api_flow.py::test_sky02_boundary_replays_are_part_of_every_direct_run PASSED [ 35%]
+tests/test_api_flow.py::test_sky02_pass_at_10_fail_at_11_via_api PASSED  [ 37%]
+tests/test_api_flow.py::test_sky02_incomplete_telemetry_suppresses_advice_everywhere PASSED [ 38%]
+tests/test_api_flow.py::test_sky02_missing_bucket_in_real_telemetry_suppresses PASSED [ 40%]
+tests/test_api_flow.py::test_sky02_secrets_redacted_and_presenter_view_hides_identifiers PASSED [ 41%]
+tests/test_api_flow.py::test_simulated_only_no_outbound_calls_in_offline_run FAILED [ 43%]
+tests/test_api_flow.py::test_changed_input_regression_and_stale_approval PASSED [ 44%]
+tests/test_api_flow.py::test_approval_expiry PASSED                      [ 46%]
+tests/test_api_flow.py::test_workspace_isolation_guessing_ids PASSED     [ 47%]
+tests/test_api_flow.py::test_role_matrix PASSED                          [ 49%]
+tests/test_api_flow.py::test_fresh_workspace_is_never_seeded_and_demo_reset PASSED [ 50%]
+tests/test_api_flow.py::test_idempotency_key_returns_same_run PASSED     [ 52%]
+tests/test_api_flow.py::test_step_through_then_cancel PASSED             [ 53%]
+tests/test_api_flow.py::test_event_stream_sequence_and_reconnect PASSED  [ 55%]
+tests/test_api_flow.py::test_recovery_resumes_from_checkpoint_without_recomputing PASSED [ 56%]
+tests/test_api_flow.py::test_failed_step_is_reported_not_hidden PASSED   [ 58%]
+tests/test_api_flow.py::test_demo_ingestion_preview_states_and_provenance PASSED [ 59%]
+tests/test_api_flow.py::test_timezone_normalisation_and_reversible_reprocess PASSED [ 61%]
+tests/test_api_flow.py::test_missing_dependency_fx_and_prices PASSED     [ 62%]
+tests/test_api_flow.py::test_adversarial_uploads_and_inputs PASSED       [ 64%]
+tests/test_api_flow.py::test_brush_contribution_and_editable_assumption PASSED [ 65%]
+tests/test_api_flow.py::test_trace_has_roles_tools_durations_and_no_reasoning PASSED [ 67%]
+tests/test_api_flow.py::test_role_tool_permissions_enforced PASSED       [ 68%]
+tests/test_api_flow.py::test_modes_preserve_work_and_report_unavailable_honestly PASSED [ 70%]
+tests/test_api_flow.py::test_bounded_automation_only_runs_allowlisted_steps PASSED [ 71%]
+tests/test_api_flow.py::test_theme_prefs_personal_over_workspace_and_strict_validation PASSED [ 73%]
+tests/test_api_flow.py::test_burst_guard_rejects_when_peak_minute_rate_exceeds_capacity PASSED [ 74%]
+tests/test_assisted.py::test_sky03_adaptive_tool_selection_changes_with_evidence PASSED [ 76%]
+tests/test_assisted.py::test_sky03_verifier_challenges_unsupported_conclusions PASSED [ 77%]
+tests/test_assisted.py::test_model_cannot_call_tools_outside_its_role_or_invent_args PASSED [ 79%]
+tests/test_assisted.py::test_step_ceiling_stops_a_looping_model PASSED   [ 80%]
+tests/test_assisted.py::test_provider_success_usage_and_unknown_price PASSED [ 82%]
+tests/test_assisted.py::test_provider_timeout_retries_are_bounded_then_cooldown PASSED [ 83%]
+tests/test_assisted.py::test_provider_error_classes[resp0-http_error-3] PASSED [ 85%]
+tests/test_assisted.py::test_provider_error_classes[resp1-http_error-3] PASSED [ 86%]
+tests/test_assisted.py::test_provider_error_classes[resp2-http_error-1] PASSED [ 88%]
+tests/test_assisted.py::test_provider_error_classes[resp3-bad_response-1] PASSED [ 89%]
+tests/test_assisted.py::test_provider_error_classes[resp4-bad_response-1] PASSED [ 91%]
+tests/test_assisted.py::test_provider_not_configured_and_ollama_needs_no_key PASSED [ 92%]
+tests/test_assisted.py::test_ask_falls_back_to_offline_when_provider_fails PASSED [ 94%]
+tests/test_assisted.py::test_token_ceiling_stops_the_loop_and_secrets_never_reach_the_model PASSED [ 95%]
+tests/test_runtime_isolation.py::test_expectations_stay_outside_the_runtime PASSED [ 97%]
+tests/test_runtime_isolation.py::test_no_hardcoded_acceptance_outcome_in_code PASSED [ 98%]
+tests/test_runtime_isolation.py::test_demo_fixture_contains_inputs_only PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_simulated_only_no_outbound_calls_in_offline_run _____________
+
+fresh = <conftest.WS object at 0x7fe640ee3200>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe64105d220>
+
+    def test_simulated_only_no_outbound_calls_in_offline_run(fresh, monkeypatch):
+        import httpx
+    
+        def boom(*a, **k):
+            raise AssertionError("outbound HTTP attempted in offline mode")
+        monkeypatch.setattr(httpx.Client, "send", boom)
+>       run = fresh.run(fresh.direct()["id"])
+                        ^^^^^^^^^^^^^^
+
+tests/test_api_flow.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:80: in direct
+    r = self.post("/scenarios", body)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/conftest.py:45: in post
+    return self.c.post("/api" + url, json=json, headers={**self.h, **kw.pop("headers", {})}, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/skyward-clean/lib/python3.13/site-packages/httpx/_client.py:1144: in post
+    return self.request(
+/tmp/skyward-clean/lib/python3.13/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+/tmp/skyward-clean/lib/python3.13/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = (<starlette.testclient.TestClient object at 0x7fe6410ff620>, <Request('POST', 'http://testserver/api/scenarios')>)
+k = {'auth': <httpx._client.UseClientDefault object at 0x7fe64278c590>, 'follow_redirects': <httpx._client.UseClientDefault object at 0x7fe64278c590>}
+
+    def boom(*a, **k):
+>       raise AssertionError("outbound HTTP attempted in offline mode")
+E       AssertionError: outbound HTTP attempted in offline mode
+
+tests/test_api_flow.py:115: AssertionError
+=============================== warnings summary ===============================
+../../../../tmp/skyward-clean/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /tmp/skyward-clean/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_api_flow.py::test_simulated_only_no_outbound_calls_in_offline_run
+=================== 1 failed, 66 passed, 1 warning in 4.63s ====================
+exit: 1
